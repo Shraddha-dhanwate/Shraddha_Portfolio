@@ -1,0 +1,209 @@
+import { useEffect, useState } from "react";
+import { Award, ArrowUpRight, Clock } from "lucide-react";
+import { getCertifications } from "../../services/certification.service.js";
+import { defaultPortfolioData } from "../../data/portfolioData.js";
+import { TypingText } from "./Projects.jsx";
+import useEnterView from "../../hooks/useEnterView.js";
+
+const formatDate = (isoString) => {
+  if (!isoString) return "";
+  try {
+    const datePart = String(isoString).split("T")[0];
+    const parts = datePart.split("-");
+    if (parts.length !== 3) return isoString;
+    const [year, month, day] = parts;
+    return `${day}-${month}-${year}`;
+  } catch {
+    return isoString;
+  }
+};
+
+const Certifications = () => {
+  const [certifications, setCertifications] = useState(
+    defaultPortfolioData.certifications
+  );
+  const [loading, setLoading] = useState(true);
+  const { ref: sectionRef, hasEnteredView } = useEnterView(0.2);
+
+  useEffect(() => {
+    const fetchCertifications = async () => {
+      try {
+        setLoading(true);
+        const response = await getCertifications();
+
+        if (
+          response.success &&
+          Array.isArray(response.data) &&
+          response.data.length > 0
+        ) {
+          const visible = response.data
+            .filter((cert) => cert.isVisible !== false)
+            .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+          setCertifications(
+            visible.length > 0 ? visible : defaultPortfolioData.certifications
+          );
+        } else {
+          setCertifications(defaultPortfolioData.certifications);
+        }
+      } catch (err) {
+        console.warn(
+          "Using default certifications data (API unavailable):",
+          err.message
+        );
+        setCertifications(defaultPortfolioData.certifications);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCertifications();
+  }, []);
+
+  return (
+    <section
+      id="certifications"
+      ref={sectionRef}
+      className="border-t border-gray-100 bg-white py-20 sm:py-24 dark:border-gray-800 dark:bg-[#0f111a]"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="max-w-2xl">
+          <p className="text-sm font-semibold uppercase tracking-wider text-[#7C6CFB] dark:text-[#A58AEF]">
+            Certifications
+          </p>
+
+          <h2 className="relative mt-3 text-3xl font-bold tracking-tight text-[#0f172a] dark:text-white sm:text-4xl">
+            <span className="invisible select-none" aria-hidden="true">
+              Courses & certifications
+            </span>
+            <span className="absolute inset-0">
+              <TypingText
+                text="Courses & certifications"
+                start={hasEnteredView}
+                speed={75}
+              />
+            </span>
+          </h2>
+
+          <p className="mt-3 text-base leading-7 text-gray-600 dark:text-gray-400">
+            Courses, bootcamps, and workshops supporting my growth in data
+            analytics, data science, and AI.
+          </p>
+        </div>
+
+        {/* Loading */}
+        {loading && (
+          <div className="mt-10 rounded-2xl border border-gray-200 bg-gray-50 p-8 text-center dark:border-gray-800 dark:bg-gray-900/50">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Loading certifications...
+            </p>
+          </div>
+        )}
+
+        {/* Certification Cards */}
+        {!loading && certifications.length > 0 && (
+          <div className="mt-10 grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 items-stretch">
+            {certifications.map((certificate, index) => {
+              const dateLabel =
+                certificate.year ||
+                (certificate.issueDate ? formatDate(certificate.issueDate) : "");
+
+              return (
+                <article
+                  key={certificate._id || `${certificate.title}-${index}`}
+                  className="cert-card group overflow-hidden p-5 sm:p-6"
+                  style={{
+                    animationDelay: `${(index % 3) * 0.4}s`,
+                  }}
+                >
+                  {/* Top Row: Icon + Index/Status */}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#7C6CFB] dark:bg-[#7C6CFB]/15 dark:text-[#A58AEF] transition-colors group-hover:bg-gradient-to-br group-hover:from-[#7C6CFB] group-hover:to-[#4F8CFF] group-hover:text-white">
+                      <Award size={20} />
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-end gap-2">
+                      {certificate.status && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700 ring-1 ring-inset ring-amber-600/20 dark:bg-amber-950/40 dark:text-amber-300 dark:ring-amber-700/40">
+                          <Clock size={11} />
+                          {certificate.status}
+                        </span>
+                      )}
+
+                      {dateLabel && (
+                        <span className="rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-semibold text-gray-600 dark:bg-gray-800 dark:text-gray-300">
+                          {dateLabel}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Optional Certificate Image */}
+                  {certificate.certificateImage && (
+                    <div className="mt-4 overflow-hidden rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900">
+                      <img
+                        src={certificate.certificateImage}
+                        alt={`${certificate.title} Certificate`}
+                        className="h-36 w-full object-contain p-2"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+
+                  {/* Title & Optional Issuer */}
+                  <div className="mt-5 flex-1">
+                    <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white leading-snug transition-colors duration-200 group-hover:text-[#7C6CFB] dark:group-hover:text-[#A58AEF]">
+                      {certificate.title}
+                    </h3>
+
+                    {certificate.issuer && (
+                      <p className="mt-2 text-sm font-medium text-[#5B8DEF] dark:text-[#A58AEF]">
+                        {certificate.issuer}
+                      </p>
+                    )}
+
+                    {certificate.description && (
+                      <p className="mt-2.5 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
+                        {certificate.description}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Optional Credential Footer */}
+                  {(certificate.credentialId || certificate.credentialUrl) && (
+                    <div className="mt-5 pt-4 border-t border-gray-100 dark:border-gray-800/80 space-y-2.5">
+                      {certificate.credentialId && (
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
+                            ID
+                          </span>
+                          <span className="font-mono text-gray-600 dark:text-gray-300 truncate">
+                            {certificate.credentialId}
+                          </span>
+                        </div>
+                      )}
+
+                      {certificate.credentialUrl && (
+                        <a
+                          href={certificate.credentialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#7C6CFB] to-[#4F8CFF] px-4 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:brightness-105 hover:shadow-md"
+                        >
+                          Verify Certificate
+                          <ArrowUpRight size={14} />
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
+export default Certifications;
