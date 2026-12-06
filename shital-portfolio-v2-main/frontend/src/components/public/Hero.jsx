@@ -44,9 +44,60 @@ const Reveal = ({ children, delay = 0, className = "" }) => {
   );
 };
 
+const Typewriter = ({ strings }) => {
+  const [currentStringIndex, setCurrentStringIndex] = useState(0);
+  const [currentText, setCurrentText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const fullText = strings[currentStringIndex];
+
+    if (!isDeleting && currentText === fullText) {
+      const pauseTimer = setTimeout(() => setIsDeleting(true), 2000);
+      return () => clearTimeout(pauseTimer);
+    }
+
+    if (isDeleting && currentText === "") {
+      const nextTimer = setTimeout(() => {
+        setIsDeleting(false);
+        setCurrentStringIndex((prev) => (prev + 1) % strings.length);
+      }, 200);
+      return () => clearTimeout(nextTimer);
+    }
+
+    const stepTimer = setTimeout(
+      () => {
+        setCurrentText((prev) =>
+          isDeleting
+            ? fullText.substring(0, prev.length - 1)
+            : fullText.substring(0, prev.length + 1)
+        );
+      },
+      isDeleting ? 40 : 80
+    );
+
+    return () => clearTimeout(stepTimer);
+  }, [currentText, isDeleting, currentStringIndex, strings]);
+
+  return (
+    <span className="inline-block min-w-[20px] text-gray-600 dark:text-gray-300 font-semibold">
+      {currentText}
+      <span
+        className="ml-0.5 inline-block h-[1.05em] align-middle animate-pulse border-r-2 border-[#7C6CFB] dark:border-[#A58AEF]"
+        aria-hidden="true"
+      />
+    </span>
+  );
+};
+
 const heroData = {
-  headlineRole:
-    "Computer Science & Engineering Graduate | Aspiring Data Analyst | AI/ML Enthusiast",
+  roles: [
+    "Data Analyst",
+    "PowerBI Analyst / MIS Analyst",
+    "AI/ML Engineer",
+    "Python Developer",
+    "Junior Data Scientist",
+  ],
   intro:
     "I am a Computer Science and Engineering graduate specializing in Artificial Intelligence, with practical exposure to Python, MySQL, Power BI, Advanced Excel, data analysis, machine learning, and NLP through academic projects.",
   stats: statsData,
@@ -116,8 +167,8 @@ const Hero = ({ profile }) => {
             </Reveal>
 
             <Reveal delay={200}>
-              <h2 className="mt-5 text-base sm:text-xl font-semibold text-gray-700 dark:text-gray-200 leading-relaxed">
-                {profile?.title || heroData.headlineRole}
+              <h2 className="mt-5 text-xl sm:text-2xl min-h-[2rem] leading-relaxed">
+                <Typewriter strings={heroData.roles} />
               </h2>
             </Reveal>
 
