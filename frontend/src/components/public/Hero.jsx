@@ -139,6 +139,8 @@ const Hero = ({ profile }) => {
     .map((part) => part[0].toUpperCase())
     .join("");
 
+  const displayRepoBadge = repoCount !== null ? `${repoCount}+` : "10+";
+
   const handleResumeClick = (e) => {
     if (!profile?.resumeUrl) {
       e.preventDefault();
@@ -345,6 +347,15 @@ const Hero = ({ profile }) => {
 
             {/* Floating Profile Code Card */}
             <div className="absolute -bottom-8 -left-4 sm:-bottom-10 sm:-left-10 z-30 w-[260px] sm:w-[295px] transform rounded-2xl border border-white/60 bg-white/85 p-4 shadow-xl backdrop-blur-md dark:border-gray-700/60 dark:bg-gray-800/90 hover:-translate-y-2 transition-transform duration-500 hidden sm:block">
+              {/* Open to work Floating Pill (Top-Right of profile.py) */}
+              <div className="absolute -top-4 -right-4 z-40 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-gray-800 shadow-lg backdrop-blur-md dark:border-gray-700/60 dark:bg-gray-800/95 dark:text-gray-100">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22c55e] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#22c55e] shadow-[0_0_8px_rgba(34,197,94,0.7)]" />
+                </span>
+                <span>Open to work</span>
+              </div>
+
               <div className="flex items-center gap-2 border-b border-gray-200/80 pb-2 dark:border-gray-700/80">
                 <div className="flex gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
@@ -379,15 +390,46 @@ const Hero = ({ profile }) => {
                   <span className="text-gray-600 dark:text-gray-400">{"}"}</span>
                 </div>
               </div>
+
+              {/* Projects Shipped Floating Card (Bottom-Left of profile.py) */}
+              <div className="absolute -bottom-5 -left-5 z-40 inline-flex items-center gap-2.5 rounded-2xl border border-white/60 bg-white/90 px-3 py-2 shadow-xl backdrop-blur-md dark:border-gray-700/60 dark:bg-gray-800/95">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#7C6CFB]/15 text-xs font-extrabold text-[#7C6CFB] dark:bg-[#7C6CFB]/25 dark:text-[#A58AEF]">
+                  {displayRepoBadge}
+                </div>
+                <div className="leading-tight">
+                  <p className="text-[10px] font-medium text-gray-500 dark:text-gray-400">
+                    Projects Shipped
+                  </p>
+                  <p className="text-xs font-bold text-gray-900 dark:text-white">
+                    Production Ready
+                  </p>
+                </div>
+              </div>
             </div>
 
-            {/* Floating Open to Work Opportunities Pill Badge */}
-            <div className="absolute bottom-2 -right-2 sm:bottom-4 sm:-right-8 z-30 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/85 px-4 py-2 text-xs font-semibold text-gray-800 shadow-xl backdrop-blur-md dark:border-gray-700/60 dark:bg-gray-800/90 dark:text-gray-100 hover:scale-105 transition-transform duration-500">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.8)]" />
-              </span>
-              Open to Work Opportunities
+            {/* Mobile Floating Badges (shown below photo on < sm screens) */}
+            <div className="absolute -bottom-2 left-0 right-0 z-30 flex items-center justify-between gap-2 sm:hidden">
+              <div className="inline-flex items-center gap-2 rounded-2xl border border-white/60 bg-white/90 px-2.5 py-1.5 shadow-xl backdrop-blur-md dark:border-gray-700/60 dark:bg-gray-800/95">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#7C6CFB]/15 text-[11px] font-extrabold text-[#7C6CFB] dark:bg-[#7C6CFB]/25 dark:text-[#A58AEF]">
+                  {displayRepoBadge}
+                </div>
+                <div className="leading-tight">
+                  <p className="text-[9px] font-medium text-gray-500 dark:text-gray-400">
+                    Projects Shipped
+                  </p>
+                  <p className="text-[11px] font-bold text-gray-900 dark:text-white">
+                    Production Ready
+                  </p>
+                </div>
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-white/60 bg-white/90 px-3 py-1.5 text-[11px] font-semibold text-gray-800 shadow-lg backdrop-blur-md dark:border-gray-700/60 dark:bg-gray-800/95 dark:text-gray-100">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22c55e] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#22c55e] shadow-[0_0_8px_rgba(34,197,94,0.7)]" />
+                </span>
+                <span>Open to work</span>
+              </div>
             </div>
 
             {/* Floating Focus Badge */}
