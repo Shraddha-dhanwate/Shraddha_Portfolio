@@ -354,10 +354,10 @@ const Hero = ({ profile }) => {
             </div>
 
             {/* Floating Open to Work Pill Badge */}
-            <div className="absolute top-2 -left-2 sm:top-4 sm:-left-6 z-30 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/85 px-3.5 py-2 text-xs font-semibold text-gray-800 shadow-xl backdrop-blur-md dark:border-gray-700/60 dark:bg-gray-800/90 dark:text-gray-100 hover:scale-105 transition-transform duration-500">
-              <span className="relative flex h-2 w-2">
+            <div className="absolute bottom-2 -right-2 sm:bottom-4 sm:-right-8 z-30 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/85 px-4 py-2 text-xs font-semibold text-gray-800 shadow-xl backdrop-blur-md dark:border-gray-700/60 dark:bg-gray-800/90 dark:text-gray-100 hover:scale-105 transition-transform duration-500">
+              <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.8)]" />
               </span>
               Open to Work
             </div>
