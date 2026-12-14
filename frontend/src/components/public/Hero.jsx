@@ -139,8 +139,6 @@ const Hero = ({ profile }) => {
     .map((part) => part[0].toUpperCase())
     .join("");
 
-  const displayRepoBadge = repoCount !== null ? `${repoCount}+` : "10+";
-
   const handleResumeClick = (e) => {
     if (!profile?.resumeUrl) {
       e.preventDefault();
@@ -394,7 +392,7 @@ const Hero = ({ profile }) => {
               {/* Projects Shipped Floating Card (Bottom-Left of profile.py) */}
               <div className="absolute -bottom-5 -left-5 z-40 inline-flex items-center gap-2.5 rounded-2xl border border-white/60 bg-white/90 px-3 py-2 shadow-xl backdrop-blur-md dark:border-gray-700/60 dark:bg-gray-800/95">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#7C6CFB]/15 text-xs font-extrabold text-[#7C6CFB] dark:bg-[#7C6CFB]/25 dark:text-[#A58AEF]">
-                  {displayRepoBadge}
+                  10+
                 </div>
                 <div className="leading-tight">
                   <p className="text-[10px] font-medium text-gray-500 dark:text-gray-400">
@@ -411,7 +409,7 @@ const Hero = ({ profile }) => {
             <div className="absolute -bottom-2 left-0 right-0 z-30 flex items-center justify-between gap-2 sm:hidden">
               <div className="inline-flex items-center gap-2 rounded-2xl border border-white/60 bg-white/90 px-2.5 py-1.5 shadow-xl backdrop-blur-md dark:border-gray-700/60 dark:bg-gray-800/95">
                 <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#7C6CFB]/15 text-[11px] font-extrabold text-[#7C6CFB] dark:bg-[#7C6CFB]/25 dark:text-[#A58AEF]">
-                  {displayRepoBadge}
+                  10+
                 </div>
                 <div className="leading-tight">
                   <p className="text-[9px] font-medium text-gray-500 dark:text-gray-400">
