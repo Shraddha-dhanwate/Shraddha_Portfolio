@@ -34,9 +34,8 @@ const Reveal = ({ children, delay = 0, className = "" }) => {
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-out ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-      } ${className}`}
+      className={`transition-all duration-700 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
@@ -111,6 +110,26 @@ const heroData = {
 
 const Hero = ({ profile }) => {
   const [resumeNotice, setResumeNotice] = useState("");
+  const [repoCount, setRepoCount] = useState(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch("https://api.github.com/users/Shraddha-dhanwate", {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (typeof data?.public_repos === "number") {
+          setRepoCount(data.public_repos);
+        }
+      })
+      .catch(() => {
+        // Keep fallback value if offline, aborted, or rate-limited
+      });
+
+    return () => controller.abort();
+  }, []);
   const displayName = profile?.name || "Shraddha Dhanwate";
   const firstName = displayName.split(" ")[0] || "Shraddha";
   const initials = displayName
@@ -258,9 +277,8 @@ const Hero = ({ profile }) => {
                       <LinkedinIcon size={18} />
                     </a>
                     <a
-                      href={`mailto:${
-                        profile?.email || "dhanwateshraddha5@gmail.com"
-                      }`}
+                      href={`mailto:${profile?.email || "dhanwateshraddha5@gmail.com"
+                        }`}
                       aria-label="Send Email"
                       className="p-2.5 rounded-full bg-gray-100 text-gray-600 hover:bg-[#7C6CFB] hover:text-white transition-all dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-[#7C6CFB] dark:hover:text-white"
                     >
@@ -270,19 +288,29 @@ const Hero = ({ profile }) => {
 
                   {/* Stats */}
                   <div className="flex gap-6">
-                    {heroData.stats.map((stat) => (
-                      <div key={stat.label} className="flex flex-col text-left">
-                        <span className="text-xl font-bold text-gray-900 dark:text-white">
-                          <AnimatedStatValue
-                            value={stat.value}
-                            animate={stat.animate !== false}
-                          />
-                        </span>
-                        <span className="text-xs font-semibold text-gray-500 dark:text-gray-400">
-                          {stat.label}
-                        </span>
-                      </div>
-                    ))}
+                    {heroData.stats.map((stat) => {
+                      const statValue =
+                        stat.label === "Projects"
+                          ? repoCount !== null
+                            ? String(repoCount)
+                            : "10+"
+                          : stat.value;
+
+                      return (
+                        <div key={stat.label} className="flex flex-col text-left">
+                          <span className="text-xl font-bold text-gray-900 dark:text-white">
+                            <AnimatedStatValue
+                              key={`${stat.label}-${statValue}`}
+                              value={statValue}
+                              animate={stat.animate !== false}
+                            />
+                          </span>
+                          <span className="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                            {stat.label}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
@@ -353,13 +381,13 @@ const Hero = ({ profile }) => {
               </div>
             </div>
 
-            {/* Floating Open to Work Pill Badge */}
+            {/* Floating Open to Work Opportunities Pill Badge */}
             <div className="absolute bottom-2 -right-2 sm:bottom-4 sm:-right-8 z-30 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/85 px-4 py-2 text-xs font-semibold text-gray-800 shadow-xl backdrop-blur-md dark:border-gray-700/60 dark:bg-gray-800/90 dark:text-gray-100 hover:scale-105 transition-transform duration-500">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.8)]" />
               </span>
-              Open to Work
+              Open to Work Opportunities
             </div>
 
             {/* Floating Focus Badge */}
