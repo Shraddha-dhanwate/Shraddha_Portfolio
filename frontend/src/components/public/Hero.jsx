@@ -144,16 +144,6 @@ const Hero = ({ profile }) => {
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-10 items-center">
           {/* Left Content */}
           <div className="order-last lg:order-first flex flex-col justify-center text-center lg:text-left max-w-2xl mx-auto lg:mx-0 w-full">
-            <Reveal delay={0}>
-              <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#7C6CFB]/30 bg-[#7C6CFB]/5 px-4 py-2 text-xs font-semibold text-[#7C6CFB] dark:border-[#A58AEF]/30 dark:text-[#A58AEF]">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
-                </span>
-                Open to entry-level opportunities
-              </div>
-            </Reveal>
-
             <Reveal delay={100}>
               <h1
                 className="font-extrabold tracking-tight text-gray-900 dark:text-white leading-[1.1]"
@@ -361,6 +351,15 @@ const Hero = ({ profile }) => {
                   <span className="text-gray-600 dark:text-gray-400">{"}"}</span>
                 </div>
               </div>
+            </div>
+
+            {/* Floating Open to Work Pill Badge */}
+            <div className="absolute top-2 -left-2 sm:top-4 sm:-left-6 z-30 inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/85 px-3.5 py-2 text-xs font-semibold text-gray-800 shadow-xl backdrop-blur-md dark:border-gray-700/60 dark:bg-gray-800/90 dark:text-gray-100 hover:scale-105 transition-transform duration-500">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+              </span>
+              Open to Work
             </div>
 
             {/* Floating Focus Badge */}
