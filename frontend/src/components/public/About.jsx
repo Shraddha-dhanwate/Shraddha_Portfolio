@@ -258,10 +258,6 @@ const About = ({ profile }) => {
               {highlights.map((item, index) => (
                 <Reveal key={item.number} delay={350 + index * 90}>
                   <div className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[#7C6CFB] hover:shadow-xl hover:shadow-[#7C6CFB]/10 dark:border-gray-800 dark:bg-[#161822] dark:hover:border-[#7C6CFB]">
-                    <div className="absolute -right-2 -top-8 text-9xl font-black text-gray-50 opacity-60 transition-all duration-500 group-hover:scale-110 group-hover:text-[#7C6CFB]/5 dark:text-gray-800/40">
-                      {item.number}
-                    </div>
-
                     <div className="relative z-10 flex flex-col sm:flex-row gap-5 sm:gap-6">
                       <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#7C6CFB]/10 text-[#7C6CFB] transition-transform duration-300 group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-[#7C6CFB] group-hover:to-[#4F8CFF] group-hover:text-white dark:bg-[#7C6CFB]/20 dark:text-[#A58AEF]">
                         <item.icon size={28} />
