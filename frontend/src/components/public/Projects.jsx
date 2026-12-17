@@ -104,10 +104,6 @@ const ProjectCard = ({ project, index, isVisible }) => {
               {project.category || "Project"}
             </span>
           </div>
-
-          <span className="font-mono text-2xl sm:text-3xl font-extrabold tracking-wider text-gray-300 dark:text-gray-600 group-hover:text-[#7C6CFB] dark:group-hover:text-[#A58AEF] transition-colors select-none">
-            {String(index + 1).padStart(2, "0")}
-          </span>
         </div>
 
         {/* Title */}
