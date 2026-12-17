@@ -110,6 +110,26 @@ const heroData = {
 
 const Hero = ({ profile }) => {
   const [resumeNotice, setResumeNotice] = useState("");
+  const [repoCount, setRepoCount] = useState(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch("https://api.github.com/users/Shraddha-dhanwate", {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (typeof data?.public_repos === "number") {
+          setRepoCount(data.public_repos);
+        }
+      })
+      .catch(() => {
+        // Keep fallback value if offline, aborted, or rate-limited
+      });
+
+    return () => controller.abort();
+  }, []);
   const displayName = profile?.name || "Shraddha Dhanwate";
   const firstName = displayName.split(" ")[0] || "Shraddha";
   const initials = displayName
@@ -268,19 +288,29 @@ const Hero = ({ profile }) => {
 
                   {/* Stats */}
                   <div className="flex gap-6">
-                    {heroData.stats.map((stat) => (
-                      <div key={stat.label} className="flex flex-col text-left">
-                        <span className="text-xl font-bold text-gray-900 dark:text-white">
-                          <AnimatedStatValue
-                            value={stat.value}
-                            animate={stat.animate !== false}
-                          />
-                        </span>
-                        <span className="text-xs font-semibold text-gray-500 dark:text-gray-400">
-                          {stat.label}
-                        </span>
-                      </div>
-                    ))}
+                    {heroData.stats.map((stat) => {
+                      const statValue =
+                        stat.label === "Projects"
+                          ? repoCount !== null
+                            ? String(repoCount)
+                            : "10+"
+                          : stat.value;
+
+                      return (
+                        <div key={stat.label} className="flex flex-col text-left">
+                          <span className="text-xl font-bold text-gray-900 dark:text-white">
+                            <AnimatedStatValue
+                              key={`${stat.label}-${statValue}`}
+                              value={statValue}
+                              animate={stat.animate !== false}
+                            />
+                          </span>
+                          <span className="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                            {stat.label}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
