@@ -18,6 +18,79 @@ const formatDate = (isoString) => {
   }
 };
 
+const NptelBadge = () => (
+  <svg
+    viewBox="0 0 44 44"
+    className="h-11 w-11"
+    role="img"
+    aria-label="NPTEL Logo"
+  >
+    <rect width="44" height="44" rx="12" fill="#FFFFFF" />
+    <rect
+      x="0.75"
+      y="0.75"
+      width="42.5"
+      height="42.5"
+      rx="11.25"
+      fill="none"
+      stroke="#E2E8F0"
+      strokeWidth="1.5"
+    />
+    <rect x="8" y="9" width="28" height="4" rx="2" fill="#C41230" />
+    <rect x="8" y="15" width="18" height="2.5" rx="1.25" fill="#1D4ED8" />
+    <text
+      x="22"
+      y="30.5"
+      textAnchor="middle"
+      fontFamily="Inter, system-ui, -apple-system, sans-serif"
+      fontSize="10.5"
+      fontWeight="800"
+      letterSpacing="0.4"
+      fill="#0F2942"
+    >
+      NPTEL
+    </text>
+    <rect x="12" y="34" width="20" height="2" rx="1" fill="#F59E0B" />
+  </svg>
+);
+
+const CertificationLogo = ({ certificate }) => {
+  const [imgError, setImgError] = useState(false);
+  const titleLower = (certificate.title || "").toLowerCase();
+  const issuerLower = (certificate.issuer || "").toLowerCase();
+  const isNptel =
+    titleLower.includes("python for data science") ||
+    issuerLower.includes("nptel");
+  const logoSrc = certificate.logo || (isNptel ? "/nptel-logo.jpg" : "");
+
+  if (logoSrc && !imgError) {
+    return (
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white p-1 shadow-sm transition-transform duration-300 group-hover:scale-105 dark:border-gray-700/80">
+        <img
+          src={logoSrc}
+          alt={`${certificate.title} logo`}
+          className="h-full w-full object-contain"
+          onError={() => setImgError(true)}
+        />
+      </div>
+    );
+  }
+
+  if (isNptel) {
+    return (
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-105">
+        <NptelBadge />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#7C6CFB] dark:bg-[#7C6CFB]/15 dark:text-[#A58AEF] transition-colors group-hover:bg-gradient-to-br group-hover:from-[#7C6CFB] group-hover:to-[#4F8CFF] group-hover:text-white">
+      <Award size={20} />
+    </div>
+  );
+};
+
 const Certifications = () => {
   const [certifications, setCertifications] = useState(
     defaultPortfolioData.certifications
@@ -118,9 +191,7 @@ const Certifications = () => {
                 >
                   {/* Top Row: Icon + Index/Status */}
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-[#7C6CFB] dark:bg-[#7C6CFB]/15 dark:text-[#A58AEF] transition-colors group-hover:bg-gradient-to-br group-hover:from-[#7C6CFB] group-hover:to-[#4F8CFF] group-hover:text-white">
-                      <Award size={20} />
-                    </div>
+                    <CertificationLogo certificate={certificate} />
 
                     <div className="flex flex-wrap items-center justify-end gap-2">
                       {certificate.status && (
