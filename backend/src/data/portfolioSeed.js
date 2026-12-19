@@ -251,7 +251,7 @@ export const portfolioSeed = {
       title: "Python for Data Science",
       issuer: "",
       year: "2026",
-      status: "In Progress",
+      status: "",
       credentialId: "",
       credentialUrl: "",
       certificateImage: "",
