@@ -54,6 +54,32 @@ const NptelBadge = () => (
   </svg>
 );
 
+const UdemyBadge = () => (
+  <svg
+    viewBox="0 0 44 44"
+    className="h-11 w-11"
+    role="img"
+    aria-label="Udemy Logo"
+  >
+    <rect width="44" height="44" rx="12" fill="#FFFFFF" />
+    <rect
+      x="0.75"
+      y="0.75"
+      width="42.5"
+      height="42.5"
+      rx="11.25"
+      fill="none"
+      stroke="#E2E8F0"
+      strokeWidth="1.5"
+    />
+    <path d="M16 14.5L22 10.5L28 14.5V17.8L22 13.8L16 17.8V14.5Z" fill="#A435F0" />
+    <path
+      d="M16.5 19.5V26.2C16.5 29.4 18.9 31.6 22 31.6C25.1 31.6 27.5 29.4 27.5 26.2V19.5H24.3V26C24.3 27.5 23.4 28.5 22 28.5C20.6 28.5 19.7 27.5 19.7 26V19.5H16.5Z"
+      fill="#1C1D1F"
+    />
+  </svg>
+);
+
 const CertificationLogo = ({ certificate }) => {
   const [imgError, setImgError] = useState(false);
   const titleLower = (certificate.title || "").toLowerCase();
@@ -61,7 +87,12 @@ const CertificationLogo = ({ certificate }) => {
   const isNptel =
     titleLower.includes("python for data science") ||
     issuerLower.includes("nptel");
-  const logoSrc = certificate.logo || (isNptel ? "/nptel-logo.jpg" : "");
+  const isUdemy =
+    titleLower.includes("complete data science") ||
+    issuerLower.includes("udemy");
+  const logoSrc =
+    certificate.logo ||
+    (isNptel ? "/nptel-logo.jpg" : isUdemy ? "/udemy-logo.png" : "");
 
   if (logoSrc && !imgError) {
     return (
@@ -80,6 +111,14 @@ const CertificationLogo = ({ certificate }) => {
     return (
       <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-105">
         <NptelBadge />
+      </div>
+    );
+  }
+
+  if (isUdemy) {
+    return (
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-105">
+        <UdemyBadge />
       </div>
     );
   }
